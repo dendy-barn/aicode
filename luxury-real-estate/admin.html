@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель - LUXURY ESTATES</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="login-page" class="login-container">
+    <div class="login-form">
+      <h2>Вход в админ-панель</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Логин</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="submit-btn">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="admin-panel">
+    <header>
+      <h1>LUXURY ESTATES - Администрирование</h1>
+      <button class="logout-btn" onclick="logout()">Выйти</button>
+    </header>
+
+    <div class="container">
+      <div id="message" class="message"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('site-settings')">Настройки сайта</button>
+        <button class="tab-btn" onclick="switchTab('properties')">Объекты</button>
+      </div>
+
+      <!-- Site Settings Tab -->
+      <div id="site-settings" class="tab-content active">
+        <h3 class="section-title">Основная информация</h3>
+        <form id="site-settings-form">
+          <div class="form-group">
+            <label for="site-title">Название сайта</label>
+            <input type="text" id="site-title-input" name="siteTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="hero-headline">Заголовок главного экрана</label>
+            <input type="text" id="hero-headline-input" name="heroHeadline" required>
+          </div>
+          <div class="form-group">
+            <label for="hero-description">Описание главного экрана</label>
+            <textarea id="hero-description-input" name="heroDescription" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="about-title">Заголовок раздела "О компании"</label>
+            <input type="text" id="about-title-input" name="aboutTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="about-text">Текст раздела "О компании"</label>
+            <textarea id="about-text-input" name="aboutText" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="contact-phone">Телефон</label>
+            <input type="text" id="contact-phone-input" name="contactPhone" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email-input" name="contactEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="contact-address">Адрес</label>
+            <input type="text" id="contact-address-input" name="contactAddress" required>
+          </div>
+          <button type="submit" class="submit-btn">Сохранить изменения</button>
+        </form>
+      </div>
+
+      <!-- Properties Tab -->
+      <div id="properties" class="tab-content">
+        <h3 class="section-title">Управление объектами</h3>
+        <button class="add-property-btn" onclick="showPropertyForm()">Добавить объект</button>
+        
+        <div id="property-form-container" style="display: none;">
+          <form id="property-form">
+            <input type="hidden" id="property-id">
+            <div class="form-group">
+              <label for="property-title">Название</label>
+              <input type="text" id="property-title" name="title" required>
+            </div>
+            <div class="form-group">
+              <label for="property-price">Цена</label>
+              <input type="text" id="property-price" name="price" required>
+            </div>
+            <div class="form-group">
+              <label for="property-area">Площадь</label>
+              <input type="text" id="property-area" name="area" required>
+            </div>
+            <div class="form-group">
+              <label for="property-location">Расположение</label>
+              <input type="text" id="property-location" name="location" required>
+            </div>
+            <div class="form-group">
+              <label for="property-description">Описание</label>
+              <textarea id="property-description" name="description" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="property-image">URL изображения</label>
+              <input type="text" id="property-image" name="image" required>
+            </div>
+            <button type="submit" class="submit-btn">Сохранить объект</button>
+          </form>
+        </div>
+
+        <div id="property-list" class="property-list">
+          <!-- Properties will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
